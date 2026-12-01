@@ -30,10 +30,10 @@ haxelib upgrade
 git switch armory
 git pull armory3d master
 
-#lime git since openfl, hxcpp git since webassembly, hxnodejs since electron
+#lime git since openfl, hxcpp git since webassembly, hxnodejs/crossbyte since electron
 cd ../../lime/git
-haxelib run lime rebuild linux # lime, reqs are at README, and also the command will ask for hxcpp
-haxelib run lime rebuild tools # 'the Haxe code that runs when you type lime or openfl.' , tools/tools.n
+haxelib run lime rebuild linux -release # lime, reqs are at README, and also the command will ask for hxcpp
+haxelib run lime rebuild tools -release # 'the Haxe code that runs when you type lime or openfl.' , tools/tools.n
 
 #also test for original oimo if is still old
 #cd ../../oimophysics/git
