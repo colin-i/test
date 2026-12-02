@@ -11,8 +11,9 @@ read
 ./days
 
 #at new file:
-#	cp to ~/Desktop/ffdec
-#	cp to ~/a/tmp/ffdec/f..._ro.properties
+#	add to ~/Desktop/ffdec
+#	add to ~/a/tmp/ffdec/f..._ro.properties
 #	if is not in        a , copy-paste from ffdec -translator to ..._ro.properties
+#
 #	don't worry for     z
-#	x=remaining ./w5
+#	don't forget about x=remaining ./w5

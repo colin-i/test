@@ -23,7 +23,10 @@ and shared:
 
 nmcli c add con-name ethul type ethernet ifname eth0 ipv4.method shared ipv6.method ignore
 nmcli c up ethul
-#why problems? nmcli c down ethul;nmcli c up ethul ?
+#why problems? The cause is probably startup order. NetworkManager has no per-connection ordering.
+#noautoconnect/down(error)/up(notrebuilt), need a successful down. sudo nmcli c modify ethul connection.autoconnect no # nmcli -g connection.autoconnect c show ethul
+# sudo nmcli c up ethul  # in bashrc # i think is the order from: nmcli c
+# stil not working, need to rebuild all, up is not enough, also need: sudo nmcli c down ethul
 
 #nmcli r
 #nmcli r wifi on
