@@ -6,13 +6,13 @@ cd f
 files=( `find -type f` )
 for a in ${files[@]}; do
 	aa=${a:2: -14}
+	aaa=${aa}.properties
+	b=/home/bc/ffdec/jpexs-decompiler-1/${aaa}
+	c=/home/bc/Desktop/ffdec/${aaa}
 	if [ -n "$n" ]; then # edit test
 		if [ $n != ${aa} ]; then
 			continue
 		fi
-		aa=${aa}.properties
-		b=/home/bc/ffdec/jpexs-decompiler-1/${aa}
-
 		x=`cat $a | wc -l`
 		y=`cat $b | wc -l`
 		echo $x lines
@@ -20,11 +20,12 @@ for a in ${files[@]}; do
 			echo $y lines is not ok
 			exit 1
 		fi
+		if [ -n "$2" ]; then
+			diff $c $b
+		fi
 		exit
 	fi
 	# pull test
-	aa=${aa}.properties
-	b=/home/bc/ffdec/jpexs-decompiler-1/${aa}
 
 	#if [ $a = ./libsrc/jsyntaxpane/jsyntaxpane/src/main/resources/jsyntaxpane/actions/gui/Bundle_ro.properties ]; then
 	#	echo special
@@ -35,7 +36,6 @@ for a in ${files[@]}; do
 	#	continue
 	#fi
 
-	c=/home/bc/Desktop/ffdec/${aa}
 	echo diff $c $b
 	diff $c $b
 	if [ $? != 0 ]; then
