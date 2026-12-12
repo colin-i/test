@@ -1,21 +1,28 @@
 
-if [ -n "$b" ]; then
-	echo $b
-	echo -n $b > /tmp/olay_timestamp
+newmark () {
+	echo -n `date +%s` > /tmp/olay_timestamp_a
+}
+if [ -n "$a" ]; then
+	newmark
 	exit
 fi
 
-if [ -n "$a" ]; then
-	echo -n `date +%s` > /tmp/olay_timestamp_a
+reget () {
+	c=$(awk -F: '{print $1*3600 + $2*60 + $3}' /tmp/olay_timestamp)
+	echo $c
+}
+if [ -n "$b" ]; then
+	echo -n $b > /tmp/olay_timestamp
+	reget
+	newmark
 	exit
 fi
 
 if [ -n "$1" ]; then
-	c=$(awk -F: '{print $1*3600 + $2*60 + $3}' /tmp/olay_timestamp)
+	reget
 else
 	c=0
 fi
-echo $c
 
 a=`cat /tmp/olay_timestamp_a`
 b=`date +%s`
@@ -26,4 +33,4 @@ echo -n $t > /tmp/olay_timestamp
 
 printf '<form><textarea id="t" rows="5" cols="40" onclick="select()">%s</textarea></form><script>var t=document.getElementById("t");t.focus();t.select();</script>\n' "$t" | sudo tee /var/www/html/a.html > /dev/null
 
-echo -n `date +%s` > /tmp/olay_timestamp_a
+newmark
