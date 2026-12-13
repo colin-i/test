@@ -1,1 +1,1 @@
-tail -1 ~/n/$1 | tr -d '\n' | xclip -sel clip
+tail -1 ~/n/$1 | tr -d '\n' | { if [ -z "$2" ]; then xclip -sel clip; else cat; fi }

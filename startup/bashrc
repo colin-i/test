@@ -35,9 +35,18 @@ export VISUAL=nano
 csp() {
 	cd ~/a/Desktop/ruffle
 	gh codespace ssh -c `cat ~/cs`
+	#gh codespace view
 	gh codespace stop -c `cat ~/cs`
 	a=$(gh api "/users/colin-i/settings/billing/usage/summary?year=$(date +%Y)&month=$(date +%-m)" --jq '
 		[.usageItems[] | select(.sku | test("^codespaces_compute_d[0-9]+$"))
 		| .grossQuantity * (.sku | capture("_d(?<n>[0-9]+)$").n | tonumber)] | add // 0')
 	awk -v u="$a" -v a=`cat ~/csp` 'BEGIN{printf "used %.2f core-hours, left %.2f (assuming %d allowance, = %.1f hours on 2 cores)\n", u, a-u, a, (a-u)/2}'
 }
+gsp() {
+	gcloud cloud-shell ssh --authorize-session
+	#curl -s -H "Authorization: Bearer $(gcloud auth print-access-token)"   https://cloudshell.googleapis.com/v1/users/me/environments/default
+	#no manual stop
+	#https://shell.cloud.google.com
+	#	Session information > Usage Quota
+}
+#rest at ~/tmp/ruffle
