@@ -1,9 +1,12 @@
 
 import gi
+import threading
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk,GLib,Gdk
 
-from . import datacode
+from . import datacode, cs
+
+threading.Thread(target=cs.main, daemon=True).start()
 
 loop = GLib.MainLoop()
 container = [0]
