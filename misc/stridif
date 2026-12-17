@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Strip a local Ruffle log down to plain AVMScript trace() lines and diff it
+# against a reference test output.
+#
+# Usage:
+#   ./strip.sh <input-log> <reference-output>
+#     <input-log>         raw Ruffle log (e.g. the file saved from a local run)
+#     <reference-output>  expected output.txt from the ruffle test suite
+#
+#   ./strip.sh <input-log> <reference-output> -d
+#     Strip only, skip the diff.
+#
+# What it does:
+#   1. strips ANSI color escape sequences
+#   2. keeps only lines emitted by AVMScript (the avm_trace module)
+#   3. removes the timestamp, log level and module name, keeping just the message
+set -euo pipefail
+
+if [ $# -lt 2 ]; then
+    echo "Usage: $0 <input-log> <reference-output> [-d]" >&2
+    exit 2
+fi
+
+SRC="$1"
+REF="$2"
+DO_DIFF=1
+
+# -d anywhere after the two files means "strip only, no diff"
+for arg in "${@:3}"; do
+    [ "$arg" = "-d" ] && DO_DIFF=0
+done
+
+OUT="/tmp/$(basename "$SRC").stripped"
+
+# sed -r 's/\x1B\[[0-9;]*[mK]//g'  -> remove ANSI escape sequences
+# grep 'avm_trace'                 -> only trace() lines coming from ActionScript
+# awk -F'avm_trace: ' '{print $2}' -> keep only the message itself
+sed -r 's/\x1B\[[0-9;]*[mK]//g' "$SRC" \
+    | grep 'avm_trace' \
+    | awk -F'avm_trace: ' '{print $2}' \
+    > "$OUT"
+
+echo "Wrote: $OUT ($(wc -l < "$OUT") lines)"
+
+if [ "$DO_DIFF" = 1 ]; then
+    if diff -u "$REF" "$OUT"; then
+        echo "OK: local output matches the reference."
+    else
+        echo "DIFFERENCES vs $REF (see above)."
+        exit 1
+    fi
+fi
