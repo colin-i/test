@@ -1,5 +1,13 @@
 #!/bin/bash
 
+if [ -e ~/tweetid ]; then
+	text=`curl -sL "https://publish.twitter.com/oembed?url=https://x.com/flashixy/status/2127762042748629032&omit_script=1" | jq -r .html`
+	if [ -n "${inter}" ]; then
+		echo ${text}
+		read
+	fi
+else
+
 #sudo gem install twurl
 #twurl authorize --consumer-key `cat ~/n/pat6` \
 #                --consumer-secret `cat ~/n/pat7`
@@ -36,6 +44,7 @@ fi
 #if [ -n "${inter}" ]; then echo ${text}; read; fi
 
 text=$(echo ${text} | python3 -c 'import sys,codecs,html; print(html.unescape(codecs.decode(sys.stdin.read(),"unicode_escape")))')
+fi
 
 n=`echo ${text} | grep -Poe "[^ ]*(?:.(?! rows))+$" | grep -Poe "[^ ]*" | head -1`
 k=`echo ${n}/1000 | bc`
