@@ -1,0 +1,31 @@
+#!/bin/bash
+
+if [[ ${1+x} ]]; then
+    pattern="$1*"
+else
+    pattern='*'
+fi
+
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+
+mapfile -d '' folders < <(
+    find . -mindepth 1 -maxdepth 1 \( -type f -o -type d \) -name "$pattern" -print0
+)
+
+total=${#folders[@]}
+i=0
+
+for folder in "${folders[@]}"; do
+    ((i++))
+    printf '\r[%d/%d] Calculating: %s' "$i" "$total" "${folder##*/}"
+
+    size=$(du -sb "$folder" 2>/dev/null | cut -f1)
+    printf '%s\t%s\n' "$size" "$folder" >> "$tmp"
+done
+
+printf '\r%-80s\n' "Done! Sorting..."
+
+sort -rn "$tmp" | while IFS=$'\t' read -r size folder; do
+    printf '%10s  %s\n' "$(numfmt --to=iec-i --suffix=B "$size")" "$folder"
+done
