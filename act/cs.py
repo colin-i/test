@@ -39,9 +39,11 @@ def check():
 	target = per_day * now.day  # maximul permis până la finalul zilei curente
 
 	diff = target - used_min
+	remaining = total_min - used_min
 	print(f"[{now:%Y-%m-%d %H:%M}] ziua {now.day}/{days_in_month}"
 		f", {per_day:.0f} min/zi, target {target:.0f} min, folosit {used_min:.0f} min"
 		f", codespace time: {diff:+.0f} minutes"
+		f", remaining: {remaining:.0f} min"
 		, flush=True)
 
 def ssh_running():

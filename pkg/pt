@@ -45,7 +45,7 @@ _patches="`cat ./list`"
 #if [ -z "`ls src`" ]; then
 
 makepkg -g # oA not working
-if [ ! -e src/* ]; then
+if [ ! -e "src/*" ]; then
 	tar -xf ./*tar* -C src
 fi
 cd src
@@ -87,8 +87,9 @@ if [ -n "_patches" ]; then
 fi
 
 #diff --exclude=".git" -ura --new-file edor edornew --color
-echo -n ${newname} | xclip -sel clip
-echo modif at `xclip -sel clip -o` on clip. enter
+
+which xclip && { echo -n ${newname} | xclip -sel clip; }
+echo modif at ${newname} on clip \(if available\). enter #`xclip -sel clip -o`
 read -t $((60*60*24))
 diff --exclude=".git" -ura --new-file ${gname} ${newname} > ${tof} && exit 1 #must have some differences
 echo ${finaltag} >> ${to}list
