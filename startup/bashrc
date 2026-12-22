@@ -34,9 +34,9 @@ export VISUAL=nano
 
 csp() {
 	cd ~/a/Desktop/ruffle
-	if [ "$1" != q ]; then gh codespace ssh -c `cat ~/cs`; fi
-	if [ -z "$1" ] || [ "$1" = q ]; then
-		gh codespace stop -c `cat ~/cs` #gh codespace view
+	if [ "$1" != q ] && [ "$1" != u ]; then gh codespace ssh -c `cat ~/cs`; fi
+	if [ -z "$1" ] || [ "$1" = q ] || [ "$1" = u ]; then
+		if [ "$1" != u ]; then gh codespace stop -c `cat ~/cs`; fi #gh codespace view
 		a=$(gh api "/users/colin-i/settings/billing/usage/summary?year=$(date +%Y)&month=$(date +%-m)" --jq '
 			[.usageItems[] | select(.sku | test("^codespaces_compute_d[0-9]+$"))
 			| .grossQuantity * (.sku | capture("_d(?<n>[0-9]+)$").n | tonumber)] | add // 0')

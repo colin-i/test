@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Descarcă issue-urile de tracking și rulează ./md pe ele
+set -euo pipefail
+
+if [ -n "${1:-}" ]; then
+	dir=$1
+	[ -d "$dir" ] || { echo "Nu există folderul: $dir" >&2; exit 1; }
+else
+	repo=${REPO:-colin-i/ruffle}
+	dir=$(mktemp -d /tmp/issues-md.XXXXXX)
+	echo "$dir"
+
+	auth=()
+	if [ -n "${GH_TOKEN:-}" ]; then auth=(-H "Authorization: Bearer $GH_TOKEN"); fi
+
+	page=1
+	while :; do
+		json=$(curl -fsSL "${auth[@]}" "https://api.github.com/repos/$repo/issues?state=all&per_page=100&page=$page")
+		printf '%s' "$json" | python3 -c '
+import json, sys
+from pathlib import Path
+for i in json.load(sys.stdin):
+    if "pull_request" not in i and i["title"].endswith("support tracking"):
+        Path(sys.argv[1], str(i["number"])).write_text(i["body"] or "", encoding="utf-8")
+' "$dir"
+		[ "$(printf '%s' "$json" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')" -eq 100 ] || break
+		page=$((page+1))
+	done
+fi
+
+md="$(dirname "$(readlink -f "$0")")/md"
+env -u category "$md" "$dir"
+category=Desktop "$md" "$dir"
+category=Browser "$md" "$dir"

@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+import os
+import re
+import sys
+from pathlib import Path
+
+CHECKBOX = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+\[([ xX])\](?=\s|$)(.*)$", re.M)
+
+folder = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+category = os.environ.get("category")
+total = rezolvate = 0
+
+for f in folder.iterdir():
+    if not f.is_file():
+        continue
+    for box, label in CHECKBOX.findall(f.read_text(encoding="utf-8", errors="ignore")):
+        if category is not None and label.strip().lower() != category.strip().lower():
+            continue
+        total += 1
+        rezolvate += box != " "
+
+prefix = f"{category}: " if category is not None else ""
+if total:
+    print(f"{prefix}{rezolvate / total:.1%} done ({rezolvate} of {total})")
+else:
+    print(f"{prefix}No checkboxes found")

@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Compară totalurile issue-urilor de pe GitHub cu cele locale
+set -euo pipefail
+
+issues=$HOME/test/md/issues
+local_dir=${1:-$HOME/a/ruffle}
+
+remote=$(bash "$issues")
+locale_out=$(bash "$issues" "$local_dir")
+
+# șterge folderul temporar creat de prima rulare
+tmp=$(grep -m1 '^/tmp/issues-md\.' <<<"$remote" || true)
+if [ -n "$tmp" ]; then rm -rf -- "$tmp"; fi
+
+# fără linia cu calea
+remote=$(grep -v '^/tmp/issues-md\.' <<<"$remote")
+
+# cale completă, ca să nu se apeleze acest script (se numește tot diff)
+if /usr/bin/diff -u --label github --label local <(echo "$remote") <(echo "$locale_out"); then
+	echo "identice:"
+	echo "$remote"
+else
+	exit 1
+fi
