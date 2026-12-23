@@ -10,10 +10,10 @@ read
 ./w7 ${ans}
 ./days
 
-#at new file:
-#	add to ~/Desktop/ffdec
-#	add to ~/a/tmp/ffdec/f..._ro.properties
-#	if is not in        a , copy-paste from ffdec -translator to ..._ro.properties
+#at new modifs(file/lines/linecontent):
+#	to be equal with ~/Desktop/ffdec
+#	file/lines to ~/a/tmp/ffdec/f..._ro.properties
+#	copy-paste to q with that trick from w7  to ~/a/tmp/ffdec/a
 #
 #	don't worry for     z
 #	don't forget about x=remaining ./w5
