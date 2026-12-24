@@ -6,6 +6,8 @@ else
 	name=$2
 fi
 ~/test/git/hub/bruldel ${name} $1
+echo -n ~/test/remote/pushforce $2 | xclip -sel clip
+echo `xclip -sel clip -o`
 echo enter
 read -t $((60*60*24))
 ~/test/git/hub/bruladd ${name} $1
