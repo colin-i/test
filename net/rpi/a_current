@@ -53,3 +53,11 @@ the solution that is not working: systemctl status rc-local.service , Drop-In, o
 After=... NetworkManager-dispatcher.service cloud-config.service is for Started.. (Finished...?). is problematic here
 anyway, i=0;while [ $i -lt 20 ]; do echo $i; sleep 1; i=$((i+1)); done   and still waiting and problems
 put in begin keyring and there
+
+mountpoint -q "$HOME/a" ||
+	sudo mount UUID=1e7108e7-18b2-4b65-b7d2-0880b2108f95 "$HOME/a"
+mountpoint -q "$HOME/u" ||
+	sudo mount UUID=34beaa52-a032-4ee4-b908-e77bbfdd04f9 "$HOME/u"
+if ! systemctl is-active --quiet nfs-server; then
+	sudo systemctl start nfs-server
+fi
