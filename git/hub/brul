@@ -6,8 +6,10 @@ else
 	name=$2
 fi
 ~/test/git/hub/bruldel ${name} $1
-echo -n ~/test/remote/pushforce $2 | xclip -sel clip
-echo `xclip -sel clip -o`
-echo enter
-read -t $((60*60*24))
+echo no_activity=x ~/test/remote/pushforce $2
+echo y and enter
+read -t $((60*60*24)) ans
+if [ "${ans}" = y ]; then
+	no_activity=x ~/test/remote/pushforce $2
+fi
 ~/test/git/hub/bruladd ${name} $1
