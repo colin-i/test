@@ -13,7 +13,7 @@ set_to () {
 	else
 		to=github.com/colin-i/${1}.git
 	fi
-	to=https://gitlab-ci-token:`cat ~/n/tmp/pat`@${to}
+	to=https://gitlab-ci-token:`cat ~/n/tmp/pat`@${to}/
 }
 if [ -n "${1}" ]; then
 	set_to ${1} ${2}

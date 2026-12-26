@@ -1,6 +1,13 @@
 
-a=disable
-if [ -n "$1" ]; then a=enable; fi
+if [ -z "$a" ]; then a=disable; fi
+
 gh workflow list --all --json name,path -q '.[].path' |
-while read -r w; do gh workflow $a "$w"; done
+while read -r w; do
+    skip=
+    for x in "$@"; do
+        [[ "$w" == .github/workflows/"$x".yml ]] && skip=1 && break
+    done
+    [[ -n "$skip" ]] || gh workflow "$a" "$w"
+done
+
 gh workflow list --all
