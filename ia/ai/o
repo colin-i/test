@@ -1,0 +1,2 @@
+echo -n 'cd ~/test/ia/ai && opencode-cli' > ~/.local/bin/opeco
+chmod +x ~/.local/bin/opeco

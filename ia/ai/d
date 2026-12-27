@@ -1,0 +1,5 @@
+systemctl --user disable --now memory-mcp
+rm ~/.config/systemd/user/memory-mcp.service
+systemctl --user daemon-reload
+systemctl --user reset-failed
+sudo loginctl disable-linger $USER

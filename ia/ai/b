@@ -1,0 +1,6 @@
+cp memory_mcp.py ~/mcp/
+cp memory-mcp.service ~/.config/systemd/user/memory-mcp.service
+systemctl --user daemon-reload
+systemctl --user enable --now memory-mcp
+sudo loginctl enable-linger $USER
+systemctl --user status memory-mcp.service

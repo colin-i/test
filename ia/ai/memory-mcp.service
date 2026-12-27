@@ -1,0 +1,11 @@
+[Unit]
+Description=Memory MCP
+
+[Service]
+Environment=MCP_TRANSPORT=streamable-http MCP_HOST=0.0.0.0 MCP_PORT=8765
+Environment=FASTEMBED_CACHE_PATH=%h/.cache/fastembed
+ExecStart=%h/.local/bin/uv run %h/mcp/memory_mcp.py
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

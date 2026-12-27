@@ -1,0 +1,15 @@
+journalctl -f --user -u memory-mcp
+
+exit
+
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "memory": {
+      "type": "remote",
+      "url": "http://192.168.1.16:8765/mcp",
+      "oauth": false,
+      "timeout": 120000
+    }
+  }
+}
