@@ -21,6 +21,15 @@ mcp = FastMCP(
     port=int(os.getenv("MCP_PORT", "8000")),
 )
 
+def count(name):
+    path = os.path.expanduser("~/mcp/" + name)
+    try:
+        with open(path) as f:
+            n = int(f.read())
+    except (FileNotFoundError, ValueError):
+        n = 0
+    with open(path, "w") as f:
+        f.write(str(n + 1))
 
 @lru_cache(maxsize=1)
 def embedder():
@@ -60,6 +69,7 @@ def get(point_id):
 @mcp.tool()
 def store(text: str) -> str:
     """Save a NEW fact. Call find first: if a related memory exists, use update instead."""
+    count("s")
     point_id = str(uuid.uuid4())
     save(point_id, text, now())
     return f"stored id={point_id}"
@@ -68,6 +78,7 @@ def store(text: str) -> str:
 @mcp.tool()
 def find(query: str, limit: int = 5) -> list[dict]:
     """Semantic search in memory. Returns id, score, text and dates."""
+    count("f")
     vector = next(iter(embedder().query_embed(query))).tolist()
     hits = db().query_points(COLLECTION, query=vector, limit=limit).points
     return [{"id": str(h.id), "score": round(h.score, 3), **h.payload} for h in hits]
@@ -76,6 +87,7 @@ def find(query: str, limit: int = 5) -> list[dict]:
 @mcp.tool()
 def update(id: str, text: str) -> str:
     """Replace the text of an existing memory (id comes from find)."""
+    count("u")
     old = get(id)
     save(id, text, old.payload.get("created", now()))
     return f"updated id={id}"
@@ -84,6 +96,7 @@ def update(id: str, text: str) -> str:
 @mcp.tool()
 def delete(id: str) -> str:
     """Delete one memory (id comes from find)."""
+    count("d")
     get(id)
     db().delete(COLLECTION, points_selector=models.PointIdsList(points=[id]))
     return f"deleted id={id}"
