@@ -1,4 +1,5 @@
 cp memory_mcp.py ~/mcp/
+cp w ~/mcp/
 cp memory-mcp.service ~/.config/systemd/user/memory-mcp.service
 cp -i AGENTS.md /home/bc/.config/opencode/ # care este code word-ul ?
 systemctl --user daemon-reload
