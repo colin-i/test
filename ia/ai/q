@@ -7,4 +7,4 @@ sudo docker run --name qdrant --user "$(id -u):$(id -g)" -p 6333:6333 \
   qdrant/qdrant
 docker update --restart unless-stopped qdrant
 docker inspect -f '{{.HostConfig.RestartPolicy.Name}}' qdrant
-http://192.168.1.2:6333/dashboard
+http://192.168.1.2:6333/dashboard http://192.168.1.16:6333/dashboard#/collections/opencode_mem
