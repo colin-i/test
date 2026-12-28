@@ -1,2 +1,2 @@
-echo -n 'cd ~/test/ia/ai && opencode-cli' > ~/.local/bin/opeco
+echo -n '~/test/ssh/cm ~/test/ia/ai/w && opencode-cli' > ~/.local/bin/opeco
 chmod +x ~/.local/bin/opeco

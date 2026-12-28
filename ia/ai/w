@@ -12,4 +12,4 @@ async def main():
 
 asyncio.run(main())
 EOF
-uv run --with 'mcp<2' python /tmp/warm.py
+~/.local/bin/uv run --with 'mcp<2' python /tmp/warm.py

@@ -90,4 +90,5 @@ def delete(id: str) -> str:
 
 
 if __name__ == "__main__":
+    #next(iter(embedder().passage_embed(["warmup"])))  # loads the model in memory
     mcp.run(transport=os.getenv("MCP_TRANSPORT", "stdio"))
