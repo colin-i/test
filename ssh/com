@@ -1,1 +1,1 @@
-sshpass -p `cat ~/n/pat3` ssh ${1}@192.168.1.${2} "${3}"
+sshpass -p `cat ~/n/pat3` ssh ${1}@$(echo -n `if [[ "$2" == *.* ]]; then echo -n $2; else echo -n 192.168.1.${2}; fi`) "${3}"

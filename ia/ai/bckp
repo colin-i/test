@@ -1,0 +1,7 @@
+
+echo mem servers are up \?
+read
+sshpass -p `cat ~/n/pat3` ssh -A bc@`cat ~/ip_mem_back` ~/test/ia/ai/ss
+
+#ssh-keygen -t ed25519
+#ssh-copy-id bc@192.168.1.17 (ip_mem)

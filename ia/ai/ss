@@ -1,0 +1,25 @@
+set -e
+
+docker start qdrant
+until curl -sf http://localhost:6333/readyz >/dev/null; do sleep 1; done
+
+ip=`cat ~/ip_mem`
+body='{"limit":10000,"with_payload":true,"with_vector":false}'
+url=http://localhost:6333/collections/opencode_mem/points/scroll
+
+summary='
+import sys, json, hashlib
+p = json.load(sys.stdin)["result"]["points"]
+rows = sorted((str(x["id"]), x["payload"]["updated"], x["payload"]["text"]) for x in p)
+print("note:", len(rows))
+print("ultima modificare:", max((r[1] for r in rows), default="-"))
+print("amprenta:", hashlib.sha256(json.dumps(rows).encode()).hexdigest()[:16])
+'
+a=$(curl -sf -X POST $url -H 'Content-Type: application/json' -d "$body" | python3 -c "$summary") || exit 1
+b=$(ssh bc@$ip "curl -sf -X POST $url -H 'Content-Type: application/json' -d '$body'" | python3 -c "$summary") || exit 1
+
+echo "--- local"; echo "$a"
+echo "--- $ip"; echo "$b"
+[ "$a" = "$b" ] && echo "IDENTICE" || { echo "DIFERITE"; exit 1; }
+
+docker stop qdrant

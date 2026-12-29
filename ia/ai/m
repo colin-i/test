@@ -1,4 +1,6 @@
-journalctl -f --user -u memory-mcp
+
+#journalctl -f --user -u memory-mcp
+sudo journalctl -f _SYSTEMD_USER_UNIT=memory-mcp.service
 
 exit
 
@@ -7,9 +9,11 @@ exit
   "mcp": {
     "memory": {
       "type": "remote",
-      "url": "http://192.168.1.16:8765/mcp",
+      "url": "http://192.168.1.17:8765/mcp",
       "oauth": false,
       "timeout": 120000
     }
   }
 }
+
+rsync -a --delete --progress /home/bc/.cache/fastembed/ bc@`cat ~/ip_mem`:/home/bc/.cache/fastembed/

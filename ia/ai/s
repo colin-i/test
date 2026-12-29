@@ -1,0 +1,14 @@
+ip=$(cat ~/ip_mem)
+url=http://localhost:6333/collections/opencode_mem/snapshots
+
+# 1. creează snapshot-ul și îi ia numele
+name=$(curl -sf -X POST "$url?wait=true" | grep -o '"name":"[^"]*"' | cut -d'"' -f4)
+
+# 2. îl descarcă
+curl -f -o /tmp/mem.snapshot "$url/$name"
+
+# 3. îl copiază
+scp /tmp/mem.snapshot bc@$ip:/tmp/
+
+# 4. îl restaurează acolo
+ssh bc@$ip "curl -f -X POST '$url/upload?priority=snapshot&wait=true' -F 'snapshot=@/tmp/mem.snapshot'"

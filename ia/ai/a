@@ -1,3 +1,15 @@
+cp memory_mcp.py ~/mcp/
+cp w ~/mcp/
+cp memory-mcp.service ~/.config/systemd/user/memory-mcp.service
+systemctl --user daemon-reload
+systemctl --user enable --now memory-mcp
+sudo loginctl enable-linger $USER
+systemctl --user status memory-mcp.service
+
+docker start qdrant
+
+exit
+
 export MCP_TRANSPORT=streamable-http
 export MCP_HOST=0.0.0.0
 export MCP_PORT=8765

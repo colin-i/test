@@ -1,9 +1,9 @@
 #!/bin/bash
 
-host=bc@`cat ~/server_ip_last`
+host=bc@`cat ~/ip_mem`
 dir="$HOME/mcp"
 
-out=$(~/test/ssh/cm 'cd ~/mcp; for m in f s u d; do echo "$m $(cat $m 2>/dev/null || echo 0)"; done') || exit 1
+out=$(~/test/ia/ai/i 'cd ~/mcp; for m in f s u d; do echo "$m $(cat $m 2>/dev/null || echo 0)"; done') || exit 1
 
 while read -r m now; do
     old=$(cat "$dir/$m" 2>/dev/null || echo 0)

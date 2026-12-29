@@ -24,7 +24,8 @@ else
 	echo no
 fi && \
 ~/test/stats/dif && \
-~/test/google/firebackup
+~/test/google/firebackup && \
+~/test/ia/ai/bckp
 
 #for ./ files let stats to be the author. before was not, message was "${1}-${2}"
 
