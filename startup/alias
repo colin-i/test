@@ -22,6 +22,7 @@ for var in "${cases[@]}"; do
 	  kpa) echo "alias kpa='QT_QPA_PLATFORMTHEME=qt6ct kolourpaint'" >> ${f};;
 	  mov) echo "alias mov='~/test/startup/mv'" >> ${f};;
 	  pnta) echo "alias pnta='G_MESSAGES_DEBUG=all pinta'" >> ${f};;
+	  statu) echo "alias statu='git -c status.showUntrackedFiles=no status'" >> ${f};;
 	  xx) echo "alias xx='xxd -c 48 -g 4'" >> ${f};;
 	esac
 done
