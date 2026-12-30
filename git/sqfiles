@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# usage: squash.sh   (uneste commit-urile "sync" de dupa ultimul commit aranjat)
+set -euo pipefail
+author='bot <mail@flashixy.com>'
+# primul commit (de la HEAD in jos) care nu e "sync"
+saved=$(git log --format='%H%x09%an%x09%ae%x09%s' |
+    awk -F'\t' '!found && !($2=="sync" && $3=="mail@flashixy.com" && $4=="sync") {print $1; found=1}')
+[ -n "$saved" ] || { echo "toate commit-urile sunt sync, nu am baza" >&2; exit 1; }
+cd "$(git rev-parse --show-toplevel)"
+echo "== reset --soft la ${saved:0:8}"
+git reset -q --soft "$saved"
+
+mapfile -d '' files < <(git diff --cached --name-only --no-renames -z)
+[ ${#files[@]} -gt 0 ] || { echo "nimic in stage"; exit 0; }
+
+echo "== ${#files[@]} fisiere in stage"
+drop=()
+n=0
+for f in "${files[@]}"; do
+    deleted=
+    git --literal-pathspecs diff --cached --quiet --diff-filter=D -- "$f" || deleted=1
+    old=$(git --literal-pathspecs log -1 --format=%H "$saved" -- "$f")
+    n=$((n+1))
+    if [ -n "$old" ]; then
+        msg="fixup! $old"
+        kind="modificat, se uneste cu ${old:0:8} ($(git log -1 --format=%s "$old"))"
+        [ -z "$deleted" ] || kind="sters, se scoate commitul ${old:0:8}"
+    else
+        msg="$f"            # fisier nou: commit propriu
+        kind="nou, commit propriu"
+    fi
+    echo "[$n/${#files[@]}] $f: $kind"
+    git --literal-pathspecs commit -q --author="$author" -m "$msg" -- "$f"
+    if [ -n "$deleted" ]; then  # sters: scoatem si commitul vechi, si stergerea
+        drop+=("$old" "$(git rev-parse HEAD)")
+    fi
+done
+
+# dupa fiecare fixup, commitul refacut primeste autorul de mai sus
+edit=(-e "/^fixup /a exec git commit -q --amend --no-edit --author='$author'")
+if [ ${#drop[@]} -gt 0 ]; then
+    list=$(IFS='|'; echo "${drop[*]}")
+    edit=(-e "s/^(pick|fixup) ($list)( |\$)/drop \2\3/" "${edit[@]}")
+fi
+editor="sed -i -E$(printf ' %q' "${edit[@]}")"
+echo "== rebase"
+GIT_SEQUENCE_EDITOR="$editor" git -c core.abbrev=40 rebase -i --autosquash --autostash --root
+
+echo "== gata, HEAD: $(git log -1 --format='%h %s')"
+git status --short
