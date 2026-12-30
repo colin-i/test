@@ -9,4 +9,4 @@ b=`cat ${fl} | wc -c`
 echo $a
 echo $b
 if [ $a = $b ]; then exit 1; fi
-~/test/tmp
+~/test/bots/sync
