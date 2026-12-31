@@ -1,5 +1,6 @@
 cp memory_mcp.py ~/mcp/
 cp w ~/mcp/
+mkdir -p ~/.config/systemd/user
 cp memory-mcp.service ~/.config/systemd/user/memory-mcp.service
 systemctl --user daemon-reload
 systemctl --user enable --now memory-mcp
