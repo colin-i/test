@@ -24,24 +24,30 @@ stat haxe
 ./haxe --version
 # ~/test/git/hub/brul test haxe
 
-cd ~/haxelib/oimophysics/git
-git switch master
-haxelib upgrade
-git switch armory
-git pull armory3d master
+if [ -e ~/no_extern_phys ]; then
+	haxelib upgrade
+else
+	cd ~/haxelib/oimophysics/git
+	git switch master
+	haxelib upgrade
+	git switch armory
+	git pull armory3d master
+fi
 
 #lime git since openfl, hxcpp git since webassembly, hxnodejs/crossbyte since electron
-cd ../../lime/git
+#cd ../../lime/git
 haxelib run lime rebuild linux -release # lime, reqs are at README, and also the command will ask for hxcpp
 haxelib run lime rebuild tools -release # 'the Haxe code that runs when you type lime or openfl.' , tools/tools.n
 
-#also test for original oimo if is still old
-#cd ../../oimophysics/git
-#~/test/remote/compare master origin
+if [ ! -e ~/no_extern_phys ]; then
+	#also test for original oimo if is still old
+	#cd ../../oimophysics/git
+	#~/test/remote/compare master origin
 
-#gh repo view armory3d/haxebullet --json isArchived
-cd ~/a/phys/bullet3
-git fetch orig master
-git rebase FETCH_HEAD
-make
-make -f Makefile_hl
+	#gh repo view armory3d/haxebullet --json isArchived
+	cd ~/a/phys/bullet3
+	git fetch orig master
+	git rebase FETCH_HEAD
+	make
+	make -f Makefile_hl
+fi
