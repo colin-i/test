@@ -1,0 +1,3 @@
+cd ~/test/ia/limits
+python codex.py
+./agy

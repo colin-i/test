@@ -25,7 +25,8 @@ else
 fi && \
 ~/test/stats/dif && \
 ~/test/google/firebackup && \
-~/test/ia/ai/bckp
+~/test/ia/ai/bckp && \
+cd ~/a/tmp && ~/test/git/sqfiles
 
 #for ./ files let stats to be the author. before was not, message was "${1}-${2}"
 

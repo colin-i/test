@@ -1,8 +1,8 @@
 cd ~/Desktop/npm
 node firebackup.js
 cd ~/Desktop/experimental
-echo firebackup and another test at experimental ready \? y to push
+echo another test at experimental ready \? y to push
 read -n1 -t $((60*60*24)) ans
 if [ "${ans}" = y ]; then
-	~/test/bots/tests
+	~/test/bots/tests || git diff --exit-code
 fi

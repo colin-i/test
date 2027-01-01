@@ -44,14 +44,14 @@ fi
 
 echo "NEW DATA"
 
-pdftotext $f
+trap 'rm -f new.pdf new.txt 3' EXIT
 
 #another comparation to test if the date is valid
-old_file_date=$(grep -oP 'As of: \K.*' All_Career_Prize_Money.txt | head -1)
+old_file_date=$(pdftotext $f - | grep -oP 'As of: \K.*' | head -1)
 
-wget ${url} -O $f
-pdftotext $f
-file_date=$(grep -oP 'As of: \K.*' All_Career_Prize_Money.txt | head -1)
+wget "${url}" -O new.pdf
+pdftotext new.pdf    # creează new.txt
+file_date=$(grep -oP 'As of: \K.*' new.txt | head -1)
 echo "$file_date"
 
 file_epoch=$(date -d "$file_date" +%s)
@@ -62,11 +62,10 @@ week_epoch_file=$(( (file_epoch - 3*86400) / (7*86400) ))
 
 if [ "$week_epoch_old_file" -eq "$week_epoch_file" ]; then
 	echo "Same week"
-	rm All_Career_Prize_Money.txt
 	exit 1
 fi
 
-cat All_Career_Prize_Money.txt | grep ^ROU$ -A 2 -B 2 > 3
+grep '^ROU$' -A 2 -B 2 new.txt > 3
 
 sed '/^$/d' 3 > 2
 (diff -u 1 2 && rm 2) || {
@@ -76,4 +75,4 @@ sed '/^$/d' 3 > 2
 	mv 2 1
 	stat -c %y 1
 }
-rm 3 All_Career_Prize_Money.txt
+mv new.pdf $f

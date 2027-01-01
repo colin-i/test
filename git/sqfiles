@@ -4,7 +4,7 @@ set -euo pipefail
 author='bot <mail@flashixy.com>'
 # primul commit (de la HEAD in jos) care nu e "sync"
 saved=$(git log --format='%H%x09%an%x09%ae%x09%s' |
-    awk -F'\t' '!found && !($2=="sync" && $3=="mail@flashixy.com" && $4=="sync") {print $1; found=1}')
+    awk -F'\t' '!found && !($2=="sync" && $3=="mail@flashixy.com" && $4 ~ /^"?sync"?$/) {print $1; found=1}')
 [ -n "$saved" ] || { echo "toate commit-urile sunt sync, nu am baza" >&2; exit 1; }
 cd "$(git rev-parse --show-toplevel)"
 echo "== reset --soft la ${saved:0:8}"

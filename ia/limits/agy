@@ -1,0 +1,3 @@
+agy --print /usage --output-format json |
+jq -r '.command.data.groups[] | .name as $g | .buckets[] |
+  [$g, .window, (.remaining_fraction*100|floor|tostring)+"% rămas", .reset_time] | @tsv'

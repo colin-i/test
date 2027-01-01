@@ -1,5 +1,6 @@
 set -e
 
+cd ~/Desktop/a
 f=`pwd`/a.har
 f2=`pwd`/a.csv
 cd ~/test/arcgis

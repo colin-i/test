@@ -7,8 +7,14 @@ import sys
 
 # Codurile sunt asociate titlurilor, nu poziției rândului în CSV.
 PROJECT_CODES = {
-    "Proiectare și Execuție Autostrada A8 Târgu Mureș - Târgu Neamț, Lot 1D Joseni - Ditrău": "A8_ML1D",
-    "Proiectare și Execuție Autostrada Transilvania A3, Secțiunea 3C Suplacu de Barcău - Borș, Subsecțiunea 3C2 Chiribiș - Biharia": "A3_CB",
+	"Proiectare și Execuție Autostrada A8 Târgu Mureș - Târgu Neamț, Lot 1D Joseni - Ditrău": "A8_ML1D",
+	"Proiectare și Execuție Autostrada Transilvania A3, Secțiunea 3C Suplacu de Barcău - Borș, Subsecțiunea 3C2 Chiribiș - Biharia": "A3_CB",
+}
+
+# Proiecte lăsate intenționat fără cod (titlurile exacte din CSV).
+NELEGATE = {
+	"Proiectare și Execuție extindere platformă Autostradă și Amenajare Spații de Servicii, Subsecțiunea 3C2 Chiribiș-Biharia",
+	"Proiectare și Execuție Nod rutier A3 - DN1P (Spinuș), Secțiunea 3C Suplacu de Barcău - Borș, Subsecțiunea 3C2 Chiribiș-Biharia",
 }
 
 
@@ -27,12 +33,19 @@ def main():
             sys.exit("Missing CSV columns: " + ", ".join(sorted(missing)))
 
     percentages = []
+    fara_legatura = 0
     print(f"Proiecte: {len(rows)}\n")
     for i, row in enumerate(rows, start=1):
         title = row["title_clean"].strip()
         pct = row["completion_pct"].strip()
         modified = row["modified"].strip()
-        code = PROJECT_CODES.get(title, "(fără legătură)")
+        code = PROJECT_CODES.get(title)
+        if code is None:
+            if title in NELEGATE:
+                code = "nelegate"
+            else:
+                code = "(fără legătură)"
+                fara_legatura += 1
         print(f"{i}. {title}")
         print(f"   Legătură: {code}")
         print(f"   Stadiu: {pct + '%' if pct else 'n/a'}")
@@ -66,6 +79,11 @@ def main():
         f.write("\n".join(tsv_rows) + "\n")
     print("Tabelul cu taburi -> a.txt")
 
+    if fara_legatura:
+        print(f"Proiecte fără legătură: {fara_legatura}", file=sys.stderr)
+        return 1
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

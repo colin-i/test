@@ -39,6 +39,8 @@ if [ -z "${is_vnc}" ]; then
 	~/test/bookmarks/bookmark
 	~/test/net/data/a
 	~/test/de/get
+	~/games/arh/startup
+	~/test/ia/limits
 
 	. ~/test/startup/exports
 	if [ -z "${no_temp}" ]; then
@@ -49,7 +51,6 @@ if [ -z "${is_vnc}" ]; then
 		fi
 		~/test/plug/a ${a} ${1} ${2}
 	else
-		~/games/arh/startup
 		~/arh/activity
 	fi
 else

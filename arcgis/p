@@ -41,7 +41,7 @@ if [ ! -e ./b.jpg ]; then
 	top=139
 	right=1564
 	bottom=`cat ~/arcgis_bottom`
-	bottom=$((((1+bottom+1)*23)+(23/2))) # is 23.5
+	bottom=$((((1+bottom+1)*23)+((1+bottom+1)/2))) # is 23.5
 	bottom=$((top+bottom))
 	echo left top right bottom , or enter for default ${left} ${top} ${right} ${bottom}
 	read -t $((60*60*24)) ans

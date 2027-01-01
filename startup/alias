@@ -1,6 +1,4 @@
 
-a=( cop dif gd gdb gfind gr gre fnd kpa mov pnta xx )
-
 if [ -z "$@" ]; then
 	cases=( `cat ~/aliases_default` )
 else
@@ -16,6 +14,7 @@ for var in "${cases[@]}"; do
 	  gdb) echo "alias gdb='gdb -x ~/.gdbinit'" >> ${f};;
 	  gfind) echo "alias gfind='echo \"#include <gtk/gtk.h>\" | cc \$(pkg-config --cflags gtk4) -E -dD - | grep'" >> ${f};;
 	  gi) echo "alias gi='git -c status.showUntrackedFiles=no commit'" >> ${f};;
+	  gia) echo "alias gia='git add -u; git status'" >> ${f};;
 	  gr) echo "alias gr='gre --exclude=\*.c --exclude=\*.h --exclude=\*.x --exclude=\*.xx'" >> ${f};;
 	  gre) echo "alias gre='grep --color=auto -r --exclude-dir={.git,.osc,.pc,patches,tmp,temp} --exclude=\*.dbl --exclude=\*.png --exclude=\*.bmp --exclude=\*.zip --exclude=\*.mp3 --exclude=\*.swf --exclude=\*.log --exclude=\*.edorrestorefile --exclude=\*.o --exclude=\*.a --exclude=\*.so --exclude=\*.out'" >> ${f};;
 	  fnd) echo "alias fnd='find -name'" >> ${f};;
