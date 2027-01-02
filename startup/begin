@@ -40,7 +40,7 @@ if [ -z "${is_vnc}" ]; then
 	~/test/net/data/a
 	~/test/de/get
 	~/games/arh/startup
-	~/test/ia/limits
+	~/test/ia/limits/a
 
 	. ~/test/startup/exports
 	if [ -z "${no_temp}" ]; then
